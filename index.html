@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#08070c">
+<title>Castîël · Fund a Cosplay</title>
+<meta name="description" content="Pick a cosplay, fund it, and Castîël brings it to life in a 15 to 20 photo set. SFW cosplay photosets.">
+<meta property="og:title" content="Castîël · Fund a Cosplay">
+<meta property="og:description" content="Pick a look, fund it, get a full SFW cosplay photoset.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#08070c;
+    --ink:#f1ecf8;
+    --muted:#9a90b3;
+    --halo:#c9b6ff;
+    --halo-2:#7c5cff;
+    --rose:#e0a9c4;
+    --card:rgba(255,255,255,.05);
+    --brd:rgba(201,182,255,.18);
+    --shadow:0 20px 55px rgba(124,92,255,.32);
+    --ok:#7ee0b0;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',system-ui,sans-serif;color:var(--ink);
+    background:
+      radial-gradient(900px 620px at 50% -10%, rgba(124,92,255,.26), transparent 62%),
+      radial-gradient(700px 560px at 100% 26%, rgba(224,169,196,.14), transparent 58%),
+      var(--bg);
+    line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  .stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+  .stars span{position:absolute;width:2px;height:2px;border-radius:50%;background:var(--halo);animation:tw 4s ease-in-out infinite}
+  @keyframes tw{0%,100%{opacity:.1;transform:scale(.8)}50%{opacity:.7;transform:scale(1.3)}}
+
+  .wrap{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:0 18px 120px}
+  a{color:inherit;text-decoration:none}
+
+  /* reveal on scroll */
+  .rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+  .rv.in{opacity:1;transform:none}
+
+  /* HERO */
+  .hero{text-align:center;padding:52px 6px 8px;position:relative}
+  .aura{position:absolute;left:50%;top:120px;transform:translate(-50%,-50%);width:300px;height:300px;border-radius:50%;z-index:-1;background:radial-gradient(circle, rgba(124,92,255,.5), transparent 62%);filter:blur(16px)}
+  .ring{width:96px;height:96px;border-radius:50%;margin:0 auto 20px;position:relative;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:38px;color:#fff;background:linear-gradient(160deg,#241a3d,#0b0812);border:1px solid var(--brd);box-shadow:0 0 0 5px rgba(124,92,255,.10),0 0 60px rgba(124,92,255,.42)}
+  .ring::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:1px solid rgba(201,182,255,.3);animation:spin 7s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .brandname{font-family:'Cinzel',serif;letter-spacing:2px;color:var(--halo);font-size:14px;margin-bottom:12px}
+  .hero h1{font-family:'Cinzel',serif;font-weight:700;font-size:40px;line-height:1.06;margin-bottom:14px;background:linear-gradient(180deg,#fff,#c9b6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero .lead{color:var(--muted);font-size:16.5px;max-width:420px;margin:0 auto 22px}
+  .hero .lead b{color:var(--ink);font-weight:600}
+  .valuebadge{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--brd);border-radius:999px;padding:8px 16px;font-size:13px;color:var(--halo);margin-bottom:22px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 28px;border-radius:999px;font-size:15.5px;font-weight:700;letter-spacing:.3px;transition:transform .16s,box-shadow .16s;cursor:pointer;width:100%;max-width:340px}
+  .btn.primary{background:linear-gradient(160deg,#e9def9,#c9b6ff);color:#0a0710;box-shadow:var(--shadow)}
+  .btn.primary:active{transform:scale(.97)}
+  .trust{margin-top:16px;color:var(--muted);font-size:12.5px;letter-spacing:.5px}
+
+  .sec{padding:44px 0 8px}
+  .kicker{font-size:11.5px;letter-spacing:3px;text-transform:uppercase;color:var(--halo);text-align:center;margin-bottom:9px}
+  .sec h2{font-family:'Cinzel',serif;font-size:27px;text-align:center;color:#fff;margin-bottom:6px}
+  .sec .sub{text-align:center;color:var(--muted);font-size:14.5px;margin-bottom:26px;padding:0 6px}
+
+  /* HOW IT WORKS */
+  .steps{display:flex;flex-direction:column;gap:12px}
+  .step{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--brd);border-radius:16px;padding:18px 18px}
+  .step .no{flex:0 0 40px;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:19px;color:#0a0710;background:linear-gradient(160deg,#e9def9,#c9b6ff)}
+  .step h4{font-size:16px;margin-bottom:2px}
+  .step p{color:var(--muted);font-size:14px;line-height:1.5}
+
+  /* COSPLAY MENU */
+  .menu{display:flex;flex-direction:column;gap:18px}
+  .cos{border-radius:20px;border:1px solid var(--brd);overflow:hidden;background:var(--card);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  .cos .poster{position:relative;height:172px;display:flex;align-items:flex-end;padding:16px}
+  .cos .poster .mono{position:absolute;right:14px;bottom:6px;font-family:'Cinzel',serif;font-size:96px;line-height:.8;color:rgba(255,255,255,.14);font-weight:700;pointer-events:none}
+  .cos .price{position:absolute;top:14px;right:14px;background:rgba(6,4,12,.55);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(6px);color:#fff;font-weight:800;font-size:17px;padding:7px 14px;border-radius:999px}
+  .cos .ptag{position:relative;z-index:1;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.92);background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.22);padding:4px 12px;border-radius:999px;backdrop-filter:blur(4px)}
+  .cos .body{padding:16px 18px 18px}
+  .cos h3{font-family:'Cinzel',serif;font-size:22px;color:#fff;line-height:1.1}
+  .cos .series{color:var(--muted);font-size:13.5px;margin:3px 0 14px}
+  .cos .actions{display:flex;gap:10px}
+  .cos .actions a{flex:1;min-height:46px;display:flex;align-items:center;justify-content:center;gap:7px;border-radius:12px;font-weight:700;font-size:14px;transition:transform .16s}
+  .cos .actions a:active{transform:scale(.97)}
+  .cos .fund{background:linear-gradient(160deg,#e9def9,#c9b6ff);color:#0a0710}
+  .cos .view{border:1px solid var(--brd);color:var(--ink);background:rgba(255,255,255,.03)}
+
+  /* poster gradients per character */
+  .g-invis{background:radial-gradient(120% 90% at 30% 20%,#8f6bff,transparent 60%),linear-gradient(150deg,#3a2a6e,#140f28)}
+  .g-gwen{background:radial-gradient(120% 90% at 75% 25%,#ff5ea8,transparent 58%),radial-gradient(100% 90% at 20% 80%,#37cfd6,transparent 60%),linear-gradient(150deg,#2a2f45,#12141f)}
+  .g-dva{background:radial-gradient(120% 90% at 28% 25%,#ff7ab8,transparent 58%),radial-gradient(110% 90% at 78% 75%,#4aa8ff,transparent 60%),linear-gradient(150deg,#2a2140,#12101c)}
+  .g-zt{background:radial-gradient(120% 95% at 35% 25%,#f0405f,transparent 60%),linear-gradient(150deg,#4a1626,#160a10)}
+  .g-padme1{background:radial-gradient(120% 95% at 32% 22%,#c85a38,transparent 60%),linear-gradient(150deg,#5a2a24,#1c0f0c)}
+  .g-padme2{background:radial-gradient(120% 95% at 68% 25%,#d8a24a,transparent 58%),linear-gradient(150deg,#5c2438,#1a0c14)}
+
+  /* ORDER / PAY */
+  .order{background:var(--card);border:1px solid var(--brd);border-radius:22px;padding:34px 22px;text-align:center;margin-top:8px}
+  .order h2{font-family:'Cinzel',serif;font-size:26px;color:#fff;margin-bottom:10px}
+  .order p{color:var(--muted);font-size:14.5px;max-width:400px;margin:0 auto 20px}
+  .pays{display:flex;flex-direction:column;gap:10px;margin:20px auto 0;max-width:320px}
+  .pay{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--brd);border-radius:14px;padding:14px 16px;background:rgba(255,255,255,.03)}
+  .pay .l{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14.5px}
+  .pay .tag{font-size:11px;color:var(--muted)}
+  .pay .val{color:var(--halo);font-weight:700;font-size:14.5px}
+  .pay.soon{opacity:.72}
+  .socials{display:flex;gap:14px;justify-content:center;margin-top:24px}
+  .socials a{width:50px;height:50px;border-radius:50%;border:1px solid var(--brd);display:flex;align-items:center;justify-content:center;transition:transform .16s,border-color .16s}
+  .socials a:active{transform:scale(.94)}
+  .socials svg{width:22px;height:22px}
+
+  footer{text-align:center;padding:38px 0 10px;color:var(--muted);font-size:12px}
+  footer .sig{font-family:'Cinzel',serif;letter-spacing:2px;color:var(--halo);font-size:15px}
+
+  /* sticky mobile CTA */
+  .dock{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+    background:linear-gradient(180deg,rgba(8,7,12,0),rgba(8,7,12,.92) 32%);pointer-events:none}
+  .dock a{pointer-events:auto;display:flex;align-items:center;justify-content:center;gap:8px;max-width:560px;margin:0 auto;min-height:54px;border-radius:999px;font-weight:800;font-size:16px;color:#0a0710;background:linear-gradient(160deg,#e9def9,#c9b6ff);box-shadow:var(--shadow)}
+  .dock a:active{transform:scale(.98)}
+
+  @media(min-width:600px){
+    .hero h1{font-size:46px}
+    .dock{display:none}
+    .wrap{padding-bottom:60px}
+  }
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="aura"></div>
+    <div class="ring">C</div>
+    <div class="brandname">CASTÎËL</div>
+    <h1>Fund a Cosplay</h1>
+    <p class="lead">Pick a look, fund it, and I bring it to life in a <b>full 15 to 20 photo set</b>. Every set is SFW cosplay.</p>
+    <div class="valuebadge">✦ 15 to 20 photos per set ✦</div>
+    <a class="btn primary" href="#menu">Choose a cosplay</a>
+    <div class="trust">29K community across Instagram &amp; TikTok</div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="sec rv">
+    <div class="kicker">The process</div>
+    <h2>How It Works</h2>
+    <div class="sub">Four easy steps from pick to photoset.</div>
+    <div class="steps">
+      <div class="step"><div class="no">1</div><div><h4>Pick your cosplay</h4><p>Choose a look from the list below. Each one shows the exact price.</p></div></div>
+      <div class="step"><div class="no">2</div><div><h4>Fund it</h4><p>Send the exact amount through Venmo or Ko-fi, then message me your pick on Instagram.</p></div></div>
+      <div class="step"><div class="no">3</div><div><h4>I order the outfit</h4><p>I place the order and get everything styled and ready.</p></div></div>
+      <div class="step"><div class="no">4</div><div><h4>You get the set</h4><p>Once it arrives, I shoot a full 15 to 20 photo set and send it straight to you.</p></div></div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="sec rv" id="menu">
+    <div class="kicker">The lineup</div>
+    <h2>Choose a Cosplay</h2>
+    <div class="sub">Tap "View outfit" to see the exact costume I'll wear.</div>
+    <div class="menu">
+
+      <div class="cos">
+        <div class="poster g-invis"><span class="mono">I</span><span class="price">$85</span><span class="ptag">Signature</span></div>
+        <div class="body">
+          <h3>Invisigal</h3>
+          <div class="series">Jacket and belt cosplay outfit</div>
+          <div class="actions">
+            <a class="view" href="https://www.etsy.com/listing/4479451544/invisigal-cosplay-outfit-jacket-and-belt" target="_blank" rel="noopener">View outfit</a>
+            <a class="fund" href="https://ig.me/m/i7ovezombies" target="_blank" rel="noopener">Fund this</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="cos">
+        <div class="poster g-gwen"><span class="mono">G</span><span class="price">$75</span><span class="ptag">Marvel</span></div>
+        <div class="body">
+          <h3>Spider-Gwen</h3>
+          <div class="series">White and black hooded suit</div>
+          <div class="actions">
+            <a class="view" href="https://www.etsy.com/listing/4436794849/spider-hooded-cosplay-suit-white-black" target="_blank" rel="noopener">View outfit</a>
+            <a class="fund" href="https://ig.me/m/i7ovezombies" target="_blank" rel="noopener">Fund this</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="cos">
+        <div class="poster g-dva"><span class="mono">D</span><span class="price">$45</span><span class="ptag">Overwatch</span></div>
+        <div class="body">
+          <h3>D.Va</h3>
+          <div class="series">Blue and pink pilot bodysuit</div>
+          <div class="actions">
+            <a class="view" href="https://www.etsy.com/listing/4527095187/dva-cosplay-bodysuit-blue-pink-pilot" target="_blank" rel="noopener">View outfit</a>
+            <a class="fund" href="https://ig.me/m/i7ovezombies" target="_blank" rel="noopener">Fund this</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="cos">
+        <div class="poster g-zt"><span class="mono">02</span><span class="price">$175</span><span class="ptag">Franxx</span></div>
+        <div class="body">
+          <h3>Zero Two</h3>
+          <div class="series">Red military uniform dress</div>
+          <div class="actions">
+            <a class="view" href="https://www.etsy.com/listing/4409036850/red-military-zero-two-uniform-dress-faux" target="_blank" rel="noopener">View outfit</a>
+            <a class="fund" href="https://ig.me/m/i7ovezombies" target="_blank" rel="noopener">Fund this</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="cos">
+        <div class="poster g-padme1"><span class="mono">P</span><span class="price">$170</span><span class="ptag">Star Wars</span></div>
+        <div class="body">
+          <h3>Padmé Amidala</h3>
+          <div class="series">Episode II costume</div>
+          <div class="actions">
+            <a class="view" href="https://www.etsy.com/listing/4418184713/padme-amidala-costume-episode-2-attack" target="_blank" rel="noopener">View outfit</a>
+            <a class="fund" href="https://ig.me/m/i7ovezombies" target="_blank" rel="noopener">Fund this</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="cos">
+        <div class="poster g-padme2"><span class="mono">P</span><span class="price">$200</span><span class="ptag">Star Wars</span></div>
+        <div class="body">
+          <h3>Padmé Amidala</h3>
+          <div class="series">Deluxe cosplay costume</div>
+          <div class="actions">
+            <a class="view" href="https://www.etsy.com/listing/4483359141/star-wars-padme-amidala-cosplay-costume" target="_blank" rel="noopener">View outfit</a>
+            <a class="fund" href="https://ig.me/m/i7ovezombies" target="_blank" rel="noopener">Fund this</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ORDER / PAY -->
+  <section class="sec rv" id="order">
+    <div class="order">
+      <div class="kicker">Ready to fund one?</div>
+      <h2>Fund &amp; Order</h2>
+      <p>Send the exact price for your pick, then message me on Instagram with the cosplay name so I can start your order.</p>
+      <a class="btn primary" href="https://ig.me/m/i7ovezombies" target="_blank" rel="noopener" style="margin:0 auto">✉ Message me to start</a>
+      <div class="pays">
+        <div class="pay">
+          <span class="l">Venmo <span class="tag">preferred</span></span>
+          <span class="val">@Cassie_XoXo</span>
+        </div>
+        <div class="pay soon">
+          <span class="l">Ko-fi <span class="tag">coming soon</span></span>
+          <span class="val">soon</span>
+        </div>
+      </div>
+      <div class="socials">
+        <a href="https://www.instagram.com/i7ovezombies/" target="_blank" rel="noopener" title="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#c9b6ff" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#c9b6ff" stroke="none"/></svg>
+        </a>
+        <a href="https://www.tiktok.com/@i7ovevampires" target="_blank" rel="noopener" title="TikTok">
+          <svg viewBox="0 0 24 24" fill="#c9b6ff"><path d="M16 3c.3 2 1.6 3.6 3.7 3.9v2.6c-1.4.1-2.7-.3-3.7-1v5.9c0 3.2-2.4 5.6-5.4 5.6-3 0-5.1-2.3-5.1-5.1 0-3 2.5-5.2 5.6-4.8v2.7c-.4-.1-.8-.2-1.2-.2-1.4 0-2.5 1.1-2.5 2.5 0 1.4 1.1 2.4 2.4 2.4 1.5 0 2.6-1.1 2.6-2.9V3H16z"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="sig">♱ Castîël ♱</div>
+    <p style="margin-top:8px">SFW cosplay photosets · they / them · © <span id="year"></span></p>
+  </footer>
+
+</div>
+
+<!-- sticky mobile CTA -->
+<div class="dock"><a href="https://ig.me/m/i7ovezombies" target="_blank" rel="noopener">✉ Message me to fund a set</a></div>
+
+<script>
+  const s=document.getElementById('stars');
+  for(let i=0;i<45;i++){const d=document.createElement('span');d.style.left=Math.random()*100+'%';d.style.top=Math.random()*100+'%';d.style.animationDelay=(Math.random()*4)+'s';d.style.opacity=Math.random()*.6+.1;s.appendChild(d);}
+  document.getElementById('year').textContent=new Date().getFullYear();
+  const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
